@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EqualVoice AI</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { max-width: 900px; margin: 40px auto; padding: 0 20px; background: #ffffff; color: #0f172a; }
+    h1 { margin-bottom: 6px; color: #0f172a; font-size: 28px; letter-spacing: -0.5px; }
+    p.sub { color: #475569; margin-top: 0; margin-bottom: 24px; font-size: 15px; }
+    .input-box { display: flex; gap: 10px; margin-bottom: 20px; }
+    #questionInput {
+      flex: 1; padding: 14px 16px; border-radius: 10px; border: 1px solid #cbd5e1;
+      background: #ffffff; color: #0f172a; font-size: 16px; outline: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    #questionInput:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+    button.primary {
+      padding: 14px 24px; border-radius: 10px; border: none; background: #2563eb;
+      color: #ffffff; font-weight: 600; font-size: 16px; cursor: pointer;
+    }
+    button.primary:hover { background: #1d4ed8; }
+    button.primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    button.secondary {
+      padding: 10px 16px; border-radius: 8px; border: 1px solid #cbd5e1;
+      background: #f8fafc; color: #334155; font-weight: 600; font-size: 14px;
+      cursor: pointer; margin-bottom: 16px;
+    }
+    button.secondary:hover { background: #f1f5f9; }
+    .card {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 20px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+    .card h2 {
+      margin-top: 0; font-size: 17px; color: #0f172a;
+      border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+    .content { line-height: 1.65; color: #1e293b; font-size: 15px; }
+    .content h3 { color: #2563eb; font-size: 15px; margin: 14px 0 6px; }
+    .content ul { padding-left: 20px; margin: 6px 0; }
+    .content li { margin-bottom: 6px; }
+    .content p { margin: 6px 0; }
+    .suggestions-wrap { margin-bottom: 18px; }
+    .suggestions-title { font-size: 13px; font-weight: 600; color: #64748b; margin-bottom: 8px; }
+    .suggestions-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .suggestion-chip {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid #cbd5e1;
+      background: #ffffff; color: #1e293b; font-size: 14px; font-weight: 500;
+      cursor: pointer; text-align: left; transition: all 0.15s;
+    }
+    .suggestion-chip:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .status-msg { font-size: 14px; color: #475569; margin-bottom: 16px; padding: 10px 14px; background: #f1f5f9; border-radius: 8px; }
+    .error-msg { font-size: 14px; color: #b91c1c; margin-bottom: 16px; padding: 10px 14px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; }
+    .wiki-badge { font-size: 13px; color: #64748b; margin-bottom: 14px; }
+    .content > :first-child { margin-top: 0; }
+    .wiki-badge a { color: #2563eb; text-decoration: none; }
+    .wiki-badge a:hover { text-decoration: underline; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <h1>EqualVoice AI</h1>
+  <p class="sub">Ask one question. Google Gemini and GPT-OSS-120B (Groq) analyze it independently, check Wikipedia, and synthesize one clear answer.</p>
+
+  <div class="input-box">
+    <input id="questionInput" type="text" placeholder="Ask a question (e.g., Should I learn Python or JavaScript?)" />
+    <button id="askBtn" class="primary">Ask AIs</button>
+  </div>
+
+  <div id="status" class="status-msg hidden"></div>
+
+  <div id="results" class="hidden">
+    <div id="wikiBox" class="wiki-badge"></div>
+
+    <div class="card">
+      <h2>Final Answer</h2>
+      <div id="combinedOut" class="content"></div>
+    </div>
+
+    <div id="suggestionsWrap" class="suggestions-wrap hidden">
+      <div class="suggestions-title">Related follow-up questions:</div>
+      <div id="suggestionsList" class="suggestions-list"></div>
+    </div>
+
+    <button id="toggleBtn" class="secondary">Show discussion</button>
+
+    <div id="discussionGrid" class="grid hidden">
+      <div class="card">
+        <h2>AI 1: Google Gemini</h2>
+        <div id="geminiOut" class="content"></div>
+      </div>
+      <div class="card">
+        <h2>AI 2: GPT-OSS-120B (Groq)</h2>
+        <div id="gptOut" class="content"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
+
+
